@@ -61,6 +61,7 @@ builder.Register(c =>
     return new EventAggregator(type => context.Resolve(type));
 }).As<IEventAggregator>().SingleInstance();
 ```
+**Note:** For Blazor WebAssembly use **'AddScoped'** / **'InstancePerLifetimeScope'**. If using **'AddSingleton'** / **'SingleInstance'** ensure you call the **'Dispose'** method on any event subscriptions when you are finished with them.
 
 #### Subscribe to an event
 
