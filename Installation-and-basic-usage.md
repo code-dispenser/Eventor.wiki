@@ -113,7 +113,7 @@ catch(AggregateException) {/../}
 
 #### Creating dynamic event handlers
 
-Creating dynamic event handlers is straightforward; you simply need to implement the **'IEventHandler<TEvent>'** interface, where TEvent is your specific implementation of **'EventBase'**. 
+Creating dynamic event handlers is straightforward; you simply need to implement the **'IEventHandler&lt;TEvent&gt;'** interface, where TEvent is your specific implementation of **'EventBase'**. 
 ```
 public class OrderProcessedEventHandler : IEventHandler<OrderProcessedEvent>
 {
@@ -134,6 +134,8 @@ Once registered any time the associated event is published the **'EventAggregato
 #### Creating an event publisher
 
 If the built-in publishing stategies **'FireAndForgot'** and **'WaitForAll'** do not meet your requirements you can also create your own event publisher and have the **'EventAggregator'** use that instead.
+
+To create a custom event publisher, implement the **'IEventPublisher'** interface providing the required **'Publish'**. method.
 Below is an example taken from the demo project included in the [Eventor Git repository](https://github.com/code-dispenser/Eventor):
 ```
 public class CustomPublishingStategy : IEventPublisher
@@ -155,6 +157,8 @@ public class CustomPublishingStategy : IEventPublisher
     }
 }
 ```
+**Note:** The **'List&lt;TheEventHandler&lt;TEvent&gt;&gt;'** that is passed into the method, is a combined list (of the public delegate mentioned earlier) containing both the subscribed handlers and those registered in the IOC container. The **'EventAggregator.Publsh'** method first adds all subscribed handlers to the list, and then any registered handlers.
+ 
 To use your event publisher, use the overleaded **'EventAggregator.Publish'** method that accepts an **'IEventPublisher'**, for example::
 ```
 try
