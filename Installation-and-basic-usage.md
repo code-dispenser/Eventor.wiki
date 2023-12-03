@@ -61,14 +61,14 @@ builder.Register(c =>
     return new EventAggregator(type => context.Resolve(type));
 }).As<IEventAggregator>().SingleInstance();
 ```
-**Note:** For Blazor WebAssembly use **'AddScoped'** / **'InstancePerLifetimeScope'**. If using **'AddSingleton'** / **'SingleInstance'** ensure you call the **'Dispose'** method on any event subscriptions when you are finished with them.
-
 #### Subscribe to an event
 
 When subscribing to an event, you provide the local event handler method that you want to receive the event. Upon subscription, you will receive an **'EventSubscription'** instance. This subscription can be utilised to cease event reception at any time by invoking its **'Dispose'** method. 
-**Note:** You are not limited to calling 'Dispose' only within the container's dispose method if one exists. Calling the dispose method multiple times has no consequences.
 
-Local event handlers must satify the public delegate:
+**Note:** For Blazor WebAssembly when using 'AddScoped' / 'InstancePerLifetimeScope' or 'AddSingleton' / 'SingleInstance' ensure that you call the 'Dispose' method on any event subscriptions when you are finished with them.
+It is recommended to implement the IDisposable or IAsyncDisposable interface and add the calls to any event subscriptions dispose methods there. You can however call the dispose method earlier if required, and calling the dispose method multiple times has no side effects
+
+Local event handlers must satisfy the public delegate:
 ```public delegate Task TheEventHandler<TEvent>(TEvent theEvent, CancellationToken cancellationToken) where TEvent : EventBase;```
 meaning, they must accept the same TEvent type that you are subscribing to, and additionally, a CancellationToken. 
 
